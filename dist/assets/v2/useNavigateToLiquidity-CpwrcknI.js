@@ -1,0 +1,1 @@
+import{u as r}from"./index-DcvCY6Tc.js";import{u as e}from"./index-CT_54qV-.js";import{u as n}from"./useWrapPoolData-BIa0v8vn.js";import{u as p}from"./vendor--oIsdPan.js";function g(){const t=p(),{setApiPoolInfo:a}=r(),{setDlmmApiPoolInfo:u}=e(),{wrapPoolData:m,wrapDLmmPoolData:s}=n();return{goLiquidity:(o,i)=>{a(m(i)),t(o)},goDlmmLiquidity:(o,i)=>{u(s(i)),t(o)}}}export{g as u};
