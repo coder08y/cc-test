@@ -1,0 +1,1 @@
+import{r as t,j as r}from"./vendor-DnS6Hvfn.js";import{u as s}from"./useGetSuiLendInfo-BII8vFl0.js";import"./index-CY-kUetM.js";import"./cross-f7vBk5Nq.js";function u(){const{getLendingMarketData:e}=s();return t.useEffect(()=>{e()},[]),r.jsx("div",{children:"TestLeverage"})}export{u as default};
