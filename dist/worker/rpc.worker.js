@@ -3,6 +3,17 @@ const GRPC_GET_SERVICE_INFO_PATH = '/sui.rpc.v2.LedgerService/GetServiceInfo'
 const GRPC_EMPTY_REQUEST_BODY = new Uint8Array([0, 0, 0, 0, 0])
 const RPC_CHECKPOINT_THRESHOLD = 3
 const RPC_PING_TIMEOUT_MS = 3_000
+const QUICKNODE_HOST = 'quiknode.pro'
+const QUICKNODE_TOKEN = '8350b624f474da542767144c2f0c57047268ea87'
+
+function isQuickNodeUrl(url) {
+  try {
+    const hostname = new URL(url).hostname
+    return hostname === QUICKNODE_HOST || hostname.endsWith(`.${QUICKNODE_HOST}`)
+  } catch {
+    return String(url).includes(QUICKNODE_HOST)
+  }
+}
 
 function normalizeBaseUrl(url) {
   return url.replace(/\/$/, '')
@@ -92,12 +103,16 @@ function shouldReturnDetails(data) {
 
 async function pingGrpc(baseUrl, signal) {
   const endpoint = `${normalizeBaseUrl(baseUrl)}${GRPC_GET_SERVICE_INFO_PATH}`
+  const headers = {
+    'Content-Type': 'application/grpc-web+proto',
+    'X-Grpc-Web': '1'
+  }
+  if (isQuickNodeUrl(endpoint)) {
+    headers['x-token'] = QUICKNODE_TOKEN
+  }
   return fetch(endpoint, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/grpc-web+proto',
-      'X-Grpc-Web': '1'
-    },
+    headers,
     body: GRPC_EMPTY_REQUEST_BODY,
     signal
   })
