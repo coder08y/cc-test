@@ -1,0 +1,1 @@
+import{a as m}from"./dlmm-D1B0MGYE.js";import{br as a}from"./index-DGzEeH4C.js";function B(){const t=a("dlmm");return{getBinsInfoByPool:async(r,i,l)=>{const o=await t.Pool.getPoolBinInfo(r);return{allBinObj:Object.fromEntries(o==null?void 0:o.map(n=>[String(n.bin_id),{...n,price:m(n.price_per_lamport,i,l)}])),binList:[...o]}}}}export{B as u};
